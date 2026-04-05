@@ -65,7 +65,7 @@ public class GameManager : MonoBehaviour
     public SkinnedMeshRenderer buretteFluid;
     public SkinnedMeshRenderer flaskIndicator;
 
-    // ----------------  CAMERA ----------------
+    
     [Header("Camera")]
     public Transform mainCamera;
     public Transform defaultView;
@@ -74,7 +74,7 @@ public class GameManager : MonoBehaviour
     public float cameraSpeed = 3f;
     private Coroutine camRoutine;
 
-    // ----------------  AUDIO ----------------
+    
     [Header("Audio")]
     public AudioSource audioSource;
     public AudioClip buttonClickSound;
@@ -91,13 +91,13 @@ public class GameManager : MonoBehaviour
     {
         ResetAll();
 
-        // Drip Audio Setup
+        
         dripSource = gameObject.AddComponent<AudioSource>();
         dripSource.clip = dripSound;
         dripSource.loop = true;
         dripSource.playOnAwake = false;
 
-        // Background Music
+        
         if (audioSource != null && backgroundMusic != null)
         {
             audioSource.clip = backgroundMusic;
@@ -141,7 +141,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // ---------------- CAMERA ----------------
+    
 
     void MoveCamera(Transform target)
     {
@@ -169,7 +169,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // ---------------- AUDIO ----------------
+    
 
     void PlayClickSound()
     {
@@ -177,7 +177,7 @@ public class GameManager : MonoBehaviour
             audioSource.PlayOneShot(buttonClickSound);
     }
 
-    // ---------------- STEP FUNCTIONS ----------------
+    
 
     public void StartExperiment()
     {
@@ -239,7 +239,7 @@ public class GameManager : MonoBehaviour
         indicatorMaterial.EnableKeyword("_EMISSION");
         indicatorMaterial.SetColor("_EmissionColor", emissionStart);
 
-        MoveCamera(flaskView); //  ZOOM TO FLASK
+        MoveCamera(flaskView); 
 
         UpdateUI();
         UpdateButtons();
@@ -253,7 +253,7 @@ public class GameManager : MonoBehaviour
 
         currentStep = Step.Titrating;
 
-        MoveCamera(buretteView); //  ZOOM TO BURETTE
+        MoveCamera(buretteView); 
 
         UpdateUI();
         UpdateButtons();
@@ -264,7 +264,7 @@ public class GameManager : MonoBehaviour
         flowRate = value;
     }
 
-    // ---------------- VISUALS ----------------
+    
 
     void UpdateFluidVisuals()
     {
@@ -287,7 +287,7 @@ public class GameManager : MonoBehaviour
         buretteFluid.SetBlendShapeWeight(1, isFlowing ? 100f : 0f);
     }
 
-    // ---------------- ENDPOINT ----------------
+    
 
     void CheckEndpoint()
     {
@@ -338,7 +338,7 @@ public class GameManager : MonoBehaviour
             audioSource.PlayOneShot(resultSound);
     }
 
-    // ---------------- BUTTON CONTROL ----------------
+    
 
     void UpdateButtons()
     {
@@ -348,7 +348,7 @@ public class GameManager : MonoBehaviour
         titrateButton.interactable = (currentStep == Step.IndicatorAdded);
     }
 
-    // ---------------- UI ----------------
+    
 
     void UpdateUI()
     {
@@ -363,7 +363,7 @@ public class GameManager : MonoBehaviour
             "Initial: " + initialReading.ToString("F2") + " mL";
     }
 
-    // ---------------- RESET ----------------
+    
 
     public void ResetAll()
     {
@@ -397,7 +397,7 @@ public class GameManager : MonoBehaviour
         startPanel.SetActive(true);
         mainUI.SetActive(false);
 
-        MoveCamera(defaultView); //  RESET CAMERA
+        MoveCamera(defaultView); 
 
         UpdateUI();
         UpdateReadingUI();
